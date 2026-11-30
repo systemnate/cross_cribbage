@@ -134,7 +134,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center gap-6 p-6">
       <div className="flex flex-col items-center gap-2">
-        <img src={holidaysUrl} alt="Holiday tree" className="w-24 h-auto sm:w-28" />
+        <img src={holidaysUrl} alt="Holiday tree" className="w-48 h-auto sm:w-56" />
         <p className="text-xl font-bold text-red-400">Happy Holidays!</p>
       </div>
       <h1 className="text-4xl font-black tracking-wide text-yellow-400">Cross Cribbage</h1>
