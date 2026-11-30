@@ -25,9 +25,9 @@ function renderHome() {
 }
 
 describe("HomePage", () => {
-  it("shows the Thanksgiving greeting with the turkey illustration", () => {
+  it("shows the Happy Holidays greeting with the holiday tree illustration", () => {
     renderHome();
-    expect(screen.getByText("Happy Thanksgiving!")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Turkey" })).toBeInTheDocument();
+    expect(screen.getByText("Happy Holidays!")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Holiday tree" })).toBeInTheDocument();
   });
 });
