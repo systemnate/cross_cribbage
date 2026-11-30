@@ -19,6 +19,42 @@ bin/rails s -p 3000
 bin/vite dev
 ```
 
+## Docker (development)
+
+`docker-compose.yml` runs `db` (Postgres 16), `web` (Rails on :3000) and `vite` (:3036) using `Dockerfile.dev`. It reads `.env` (gitignored), which must define `POSTGRES_PASSWORD` and `DATABASE_URL` (pointing at host `db`). Also export them in your shell, because compose interpolates `${POSTGRES_PASSWORD}`. Production needs `RAILS_MASTER_KEY` (see `Dockerfile`); dev compose does not.
+
+```bash
+docker compose up --build      # start (add -d to detach)
+docker compose down            # stop (add -v to also drop the db/node_modules/bundle volumes)
+```
+
+### Reaching it over Tailscale
+
+The default `ports` publish on all interfaces. To bind only to this machine's Tailscale IP (never hardcode it, since the repo is public), use an override file such as `docker-compose.tailscale.yml` (gitignore it or keep it outside the repo):
+
+```yaml
+services:
+  web:
+    ports: !override
+      - "${TAILSCALE_IP}:3000:3000"
+  vite:
+    ports: !override
+      - "${TAILSCALE_IP}:3036:3036"
+```
+
+```bash
+TAILSCALE_IP=$(tailscale ip -4) docker compose -f docker-compose.yml -f docker-compose.tailscale.yml up --build
+```
+
+Then open `http://<tailscale-ip>:3000/` from any tailnet device (e.g. a phone). Caveats:
+- With this override, `localhost:3000` no longer answers. Use the Tailscale IP from the host too.
+- Vite dev assets are served via Rails' proxy under `/vite-dev/` on :3000, so only :3000 has to be reachable.
+- `!override` requires Docker Compose v2.24+.
+
+## Pull requests
+
+Deliver every change through a pull request. Never commit or push directly to `master`: create a branch, push it, and open a PR.
+
 ## Testing
 
 ```bash
