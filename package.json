@@ -9,7 +9,7 @@
   "dependencies": {
     "@rails/actioncable": "^8.1.301",
     "@tanstack/react-query": "^5.108.4",
-    "react": "^19.3.0",
+    "react": "^19.3.1",
     "react-dom": "^19.3.0",
     "react-router": "^8.5.2"
   },
@@ -17,7 +17,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-v8": "^5.1.2",
