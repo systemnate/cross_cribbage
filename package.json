@@ -24,7 +24,7 @@
     "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vite-plugin-ruby": "^5.2.6",
     "vitest": "^5.1.2"
   }
